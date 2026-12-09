@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Teknis (SOP) Seksi Acara — LDK OSIS SMKN 2 Purbalingga 2026</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#0f1f38',
+              900: '#1B365D',
+              800: '#24477a',
+              700: '#2f5a98',
+              100: '#e6eef8',
+              50: '#f3f7fc',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Scrollbar halus */
+    .custom-scroll::-webkit-scrollbar { height: 7px; width: 7px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Animasi transisi tab & kartu */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeSlideIn 0.25s ease-out forwards; }
+
+    /* Aturan cetak khusus Lampiran 1 & Lampiran 2 */
+    @media print {
+      body * { visibility: hidden; }
+      body.print-lampiran-1 #printable-lampiran-1,
+      body.print-lampiran-1 #printable-lampiran-1 *,
+      body.print-lampiran-2 #printable-lampiran-2,
+      body.print-lampiran-2 #printable-lampiran-2 * {
+        visibility: visible;
+      }
+      body.print-lampiran-1 #printable-lampiran-1,
+      body.print-lampiran-2 #printable-lampiran-2 {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER UTAMA ==================== -->
+  <header class="no-print bg-gradient-to-r from-navy-950 via-navy-900 to-teal-900 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Identitas -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-300/40 backdrop-blur-md flex items-center justify-center shrink-0 shadow-inner">
+            <i data-lucide="compass" class="w-6 h-6 text-amber-300"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-400 text-navy-950">
+                SOP Seksi Acara
+              </span>
+              <span class="text-xs font-semibold text-teal-200">SMKN 2 PURBALINGGA (SMAKDA)</span>
+            </div>
+            <h1 class="font-display text-base sm:text-lg md:text-xl font-extrabold tracking-tight leading-snug mt-1">
+              PANDUAN TEKNIS (SOP) SEKSI ACARA — LDK OSIS &amp; PERWAKILAN EKSTRAKURIKULER
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200/90 font-medium flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
+              <span class="inline-flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-300"></i> Selasa–Rabu, 15–16 Desember 2026</span>
+              <span class="opacity-50">•</span>
+              <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-teal-300"></i> 07.00 – 12.30 WIB</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Pintasan Cepat Header -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" onclick="switchTab('toolkit')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-navy-950 shadow-sm transition cursor-pointer">
+            <i data-lucide="timer" class="w-4 h-4"></i>
+            <span>Timer &amp; Papan Kode</span>
+          </button>
+          <button type="button" onclick="switchTab('checklist')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 border border-white/20 text-white transition cursor-pointer">
+            <i data-lucide="check-square" class="w-4 h-4 text-emerald-300"></i>
+            <span id="headerChecklistBadge">H-1: 0/6</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== NAVIGASI TAB UTAMA ==================== -->
+    <div class="bg-white/95 backdrop-blur border-b border-slate-200 text-slate-700">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex items-center gap-1.5 overflow-x-auto custom-scroll py-2" aria-label="Navigasi Panduan">
+          <button onclick="switchTab('beranda')" id="tab-beranda" class="tab-btn whitespace-nowrap inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+            <i data-lucide="home" class="w-4 h-4"></i>
+            <span>Beranda &amp; Prinsip</span>
+          </button>
+          <button onclick="switchTab('checklist')" id="tab-checklist" class="tab-btn whitespace-nowrap inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+            <i data-lucide="list-checks" class="w-4 h-4"></i>
+            <span>Checklist H-1</span>
+          </button>
+          <button onclick="switchTab('hari1')" id="tab-hari1" class="tab-btn whitespace-nowrap inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+            <i data-lucide="sun" class="w-4 h-4"></i>
+            <span>Hari 1 (15 Des)</span>
+          </button>
+          <button onclick="switchTab('hari2')" id="tab-hari2" class="tab-btn whitespace-nowrap inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+            <i data-lucide="flag" class="w-4 h-4"></i>
+            <span>Hari 2 (16 Des)</span>
+          </button>
+          <button onclick="switchTab('poin')" id="tab-poin" class="tab-btn whitespace-nowrap inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+            <i data-lucide="trophy" class="w-4 h-4"></i>
+            <span>Sistem Poin &amp; Awarding</span>
+          </button>
+          <button onclick="switchTab('toolkit')" id="tab-toolkit" class="tab-btn whitespace-nowrap inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+            <i data-lucide="wrench" class="w-4 h-4"></i>
+            <span>Toolkit &amp; Lampiran</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: BERANDA & PRINSIP (OVERVIEW)                       -->
+    <!-- ========================================================= -->
+    <section id="panel-beranda" class="tab-panel animate-fade-in space-y-6">
+      <!-- Hero Ringkas -->
+      <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-teal-800 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-56 h-56 rounded-full bg-amber-400/15 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-amber-300 border border-white/20">
+              ✨ Buku Saku Digital Panitia OSIS SMAKDA
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-3 leading-tight">
+              Siap Sukseskan LDK OSIS &amp; Ekstrakurikuler 2026!
+            </h2>
+            <p class="text-sm sm:text-base text-slate-200 mt-2 leading-relaxed">
+              Panduan ini dirancang agar seluruh panitia—mulai dari MC, Timekeeper, LO, hingga Penjaga Pos—bisa mengeksekusi acara secara rapi, tepat waktu, ceria, dan tetap menjaga syariat Islam.
+            </p>
+            <div class="flex flex-wrap gap-2.5 mt-5">
+              <button onclick="switchTab('hari1')" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow transition cursor-pointer">
+                <i data-lucide="sun" class="w-4 h-4"></i> Mulai SOP Hari 1
+              </button>
+              <button onclick="switchTab('hari2')" class="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow transition cursor-pointer">
+                <i data-lucide="flag" class="w-4 h-4"></i> Buka SOP Hari 2
+              </button>
+              <button onclick="switchTab('toolkit')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition cursor-pointer">
+                <i data-lucide="printer" class="w-4 h-4"></i> Cetak Lampiran
+              </button>
+            </div>
+          </div>
+
+          <!-- Kartu Info Singkat -->
+          <div class="grid grid-cols-2 gap-3 shrink-0 lg:w-80">
+            <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-3.5">
+              <p class="text-[11px] uppercase tracking-wider text-teal-200 font-bold">Durasi Harian</p>
+              <p class="font-display text-lg font-extrabold mt-0.5">07.00–12.30</p>
+              <p class="text-xs text-slate-300">Tuntas tepat waktu</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-3.5">
+              <p class="text-[11px] uppercase tracking-wider text-amber-200 font-bold">ISHOMA Terpadu</p>
+              <p class="font-display text-lg font-extrabold mt-0.5">11.30–12.15</p>
+              <p class="text-xs text-slate-300">Sholat &amp; Makan</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-3.5">
+              <p class="text-[11px] uppercase tracking-wider text-emerald-200 font-bold">Outbond Pagi</p>
+              <p class="font-display text-lg font-extrabold mt-0.5">&lt; 09.00 WIB</p>
+              <p class="text-xs text-slate-300">Sirkuit 4 Pos</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-3.5">
+              <p class="text-[11px] uppercase tracking-wider text-rose-200 font-bold">Awarding</p>
+              <p class="font-display text-lg font-extrabold mt-0.5">Juara 1, 2, 3</p>
+              <p class="text-xs text-slate-300">Best Team Poin</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Kartu Prinsip Pelaksanaan -->
+      <div>
+        <h3 class="font-display text-lg font-extrabold text-navy-900 mb-3 flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5 text-teal-600"></i>
+          <span>4 Prinsip Pelaksanaan LDK SMAKDA 2026</span>
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+              <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-extrabold text-slate-900 text-base">Berbasis Praktik &amp; Gamifikasi</h4>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                <strong>30% materi inti, 70% simulasi</strong>, studi kasus, dan permainan kepemimpinan agar murid aktif, kreatif, dan tidak bosan.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+              <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-extrabold text-slate-900 text-base">Menjaga Syariat Islam</h4>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                Bebas joget/musik bergoyang dan bebas kontak fisik lawan jenis. Keanggotaan tim dipisah <strong>Putra &amp; Putri</strong> (lintas ekskul), namun seluruh tim berkegiatan di area bersama secara terbuka dan tertib.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+              <i data-lucide="alarm-clock-check" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-extrabold text-slate-900 text-base">Efektif &amp; Tepat Waktu</h4>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                Kegiatan tuntas pukul <strong>12.30 WIB</strong> setiap hari, dilengkapi ISHOMA terpadu (11.30–12.15 WIB), serta seluruh outbond lapangan diselesaikan pagi hari sebelum pukul <strong>09.00 WIB</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-extrabold text-slate-900 text-base">Penilaian Transparan</h4>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                Sistem poin objektif dari Hari 1 hingga Hari 2 untuk menentukan <strong>Best Team 1, Best Team 2, dan Best Team 3</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Cepat Peran Inti Panitia -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-display text-lg font-extrabold text-navy-900 flex items-center gap-2">
+            <i data-lucide="users" class="w-5 h-5 text-amber-500"></i>
+            <span>Ringkasan Peran Inti Seksi Acara</span>
+          </h3>
+          <button onclick="switchTab('checklist')" class="text-xs font-bold text-teal-700 hover:text-teal-800 inline-flex items-center gap-1 cursor-pointer">
+            <span>Buka Checklist H-1</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-navy-50 border border-navy-100">
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-navy-900 bg-white px-2.5 py-1 rounded-lg shadow-sm">
+              <i data-lucide="mic" class="w-3.5 h-3.5 text-indigo-600"></i> MC Utama (2 Orang)
+            </span>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Menjaga suasana tetap hidup, memandu transisi antar-sesi, dan membacakan aturan main.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/70">
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-900 bg-white px-2.5 py-1 rounded-lg shadow-sm">
+              <i data-lucide="timer" class="w-3.5 h-3.5 text-amber-600"></i> Timekeeper (1 Orang)
+            </span>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Memegang stopwatch, peluit, serta papan kertas bertuliskan <strong>'Sisa 5 Menit'</strong> dan <strong>'Waktu Habis'</strong> untuk memberi kode sopan kepada pemateri/peserta.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200/70">
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-900 bg-white px-2.5 py-1 rounded-lg shadow-sm">
+              <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 text-teal-600"></i> PJ Klasemen &amp; Poin (1 Orang)
+            </span>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Menginput laporan nilai dari LO dan penjaga pos ke file Excel Rekap Poin Otomatis dan menampilkannya saat update klasemen.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: CHECKLIST H-1 (INTERAKTIF + LOCALSTORAGE)          -->
+    <!-- ========================================================= -->
+    <section id="panel-checklist" class="tab-panel hidden animate-fade-in space-y-5">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">
+              Persiapan Wajib Panitia (H-1)
+            </span>
+            <h2 class="font-display text-xl font-extrabold text-navy-900 mt-1.5">
+              Checklist Tugas Seksi Acara Sebelum Hari-H
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Centang tugas yang sudah selesai. Progres otomatis tersimpan di browser HP/laptop Anda.
+            </p>
+          </div>
+          <button type="button" onclick="resetChecklist()" class="self-start sm:self-center inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Centang
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mt-5 bg-slate-100 rounded-2xl p-4">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
+            <span class="text-slate-700">Progres Persiapan H-1</span>
+            <span id="checklistProgressText" class="text-teal-700">0% (0/6 Selesai)</span>
+          </div>
+          <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+            <div id="checklistProgressBar" class="h-full bg-gradient-to-r from-teal-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Daftar Item Checklist -->
+        <div id="checklistContainer" class="mt-5 space-y-3">
+          <!-- Dirender via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: HARI 1 (SELASA, 15 DESEMBER 2026)                  -->
+    <!-- ========================================================= -->
+    <section id="panel-hari1" class="tab-panel hidden animate-fade-in space-y-6">
+      <!-- Header Hari 1 -->
+      <div class="bg-gradient-to-r from-navy-900 to-indigo-800 rounded-2xl p-5 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400 text-navy-950">HARI 1</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-white">Seragam OSIS Lengkap</span>
+          </div>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold mt-2">Selasa, 15 Desember 2026</h2>
+          <p class="text-xs sm:text-sm text-indigo-100 mt-0.5">Fokus: Mindset Kepemimpinan, Komunikasi &amp; Administrasi</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openCaseModal()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs inline-flex items-center gap-1.5 shadow transition cursor-pointer">
+            <i data-lucide="mail-open" class="w-4 h-4"></i> Buka Kartu Kasus (A–C)
+          </button>
+          <button onclick="openChallengeModal()" class="px-3.5 py-2 rounded-xl bg-teal-400 hover:bg-teal-300 text-navy-950 font-extrabold text-xs inline-flex items-center gap-1.5 shadow transition cursor-pointer">
+            <i data-lucide="shuffle" class="w-4 h-4"></i> Undi Kartu Public Speaking
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabel Rundown Ringkas Hari 1 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="font-display font-extrabold text-navy-900 text-sm sm:text-base flex items-center gap-2">
+            <i data-lucide="table" class="w-4 h-4 text-indigo-600"></i>
+            <span>Rundown Ringkas Hari 1</span>
+          </h3>
+          <span class="text-xs text-slate-400 font-medium">Klik sesi di bawah untuk detail SOP</span>
+        </div>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left border-collapse min-w-[720px] text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 uppercase text-[11px] tracking-wider border-b border-slate-200">
+                <th class="py-3 px-4 font-bold w-32">Waktu</th>
+                <th class="py-3 px-3 font-bold text-center w-16">Durasi</th>
+                <th class="py-3 px-3 font-bold">Kegiatan &amp; Konsep</th>
+                <th class="py-3 px-3 font-bold w-40">PJ / Pemateri</th>
+                <th class="py-3 px-4 font-bold w-36">Tempat</th>
+              </tr>
+            </thead>
+            <tbody id="rundownH1Table" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Timeline Detail Interaktif Hari 1 -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display text-lg font-extrabold text-navy-900 flex items-center gap-2">
+            <i data-lucide="list-tree" class="w-5 h-5 text-teal-600"></i>
+            <span>Detail Aktivitas &amp; SOP Hari 1</span>
+          </h3>
+          <button onclick="toggleAllAccordions('h1')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer">
+            Buka / Tutup Semua
+          </button>
+        </div>
+        <div id="sopH1Container" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: HARI 2 (RABU, 16 DESEMBER 2026)                    -->
+    <!-- ========================================================= -->
+    <section id="panel-hari2" class="tab-panel hidden animate-fade-in space-y-6">
+      <!-- Header Hari 2 -->
+      <div class="bg-gradient-to-r from-teal-800 to-emerald-700 rounded-2xl p-5 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400 text-navy-950">HARI 2</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-white">Seragam Olahraga Sejak Pagi</span>
+          </div>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold mt-2">Rabu, 16 Desember 2026</h2>
+          <p class="text-xs sm:text-sm text-emerald-100 mt-0.5">Fokus: Kepemimpinan Lapangan, Strategi &amp; Refleksi</p>
+        </div>
+        <button onclick="switchTab('toolkit')" class="self-start md:self-center px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs inline-flex items-center gap-1.5 shadow transition cursor-pointer">
+          <i data-lucide="bell-ring" class="w-4 h-4"></i> Buka Timer Peluit Sirkuit (18' / 2')
+        </button>
+      </div>
+
+      <!-- Tabel Rundown Ringkas Hari 2 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="font-display font-extrabold text-navy-900 text-sm sm:text-base flex items-center gap-2">
+            <i data-lucide="table" class="w-4 h-4 text-teal-600"></i>
+            <span>Rundown Ringkas Hari 2</span>
+          </h3>
+        </div>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left border-collapse min-w-[720px] text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 uppercase text-[11px] tracking-wider border-b border-slate-200">
+                <th class="py-3 px-4 font-bold w-32">Waktu</th>
+                <th class="py-3 px-3 font-bold text-center w-16">Durasi</th>
+                <th class="py-3 px-3 font-bold">Kegiatan &amp; Konsep</th>
+                <th class="py-3 px-3 font-bold w-40">PJ / Pemateri</th>
+                <th class="py-3 px-4 font-bold w-36">Tempat</th>
+              </tr>
+            </thead>
+            <tbody id="rundownH2Table" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4.1 Apel Pagi -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-teal-50 text-teal-800 font-bold text-xs">07.00 – 07.20 WIB</span>
+          <h3 class="font-display font-extrabold text-navy-900 text-base">4.1. Apel Pagi &amp; Peregangan Ringan</h3>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          <strong>Eksekusi:</strong> LO mengecek kehadiran tim (tim lengkap sebelum 07.00 mendapat bonus poin disiplin). Dilanjutkan peregangan otot statis (leher, tangan, kaki) bersama-sama di lapangan <strong>tanpa musik/joget</strong>, ditutup 1x yel-yel komando.
+        </p>
+      </div>
+
+      <!-- 4.2 Outbond Leadership Lapangan -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-900 font-bold text-xs">07.20 – 08.55 WIB</span>
+            <h3 class="font-display font-extrabold text-navy-900 text-base sm:text-lg">4.2. Outbond Leadership Lapangan — Sirkuit 4 Pos (Selesai &lt; 09.00)</h3>
+          </div>
+        </div>
+
+        <!-- Kotak Aturan Main Sirkuit -->
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm space-y-1.5">
+          <p class="font-extrabold flex items-center gap-1.5 text-amber-900">
+            <i data-lucide="megaphone" class="w-4 h-4"></i> ATURAN MAIN SISTEM SIRKUIT LAPANGAN (SELESAI SEBELUM 09.00 WIB)
+          </p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Area Bersama:</strong> Menggunakan 1 lapangan utama bersama berisi 4 pos. Jika terdapat 8 tim, setiap pos menyiapkan 2 jalur paralel agar 2 tim bisa bermain serentak tanpa antre.</li>
+            <li><strong>Rotasi Pemimpin:</strong> Setiap tim wajib menunjuk <strong>1 Leader BARU</strong> di tiap pos agar semua murid merasakan peran memimpin.</li>
+            <li><strong>Sistem Peluit Timekeeper:</strong> <strong>1x peluit panjang</strong> = Mulai (18 menit); <strong>2x peluit pendek</strong> = Waktu habis &amp; catat poin (2 menit); <strong>1x peluit panjang</strong> = Rotasi searah jarum jam ke pos berikutnya.</li>
+          </ul>
+        </div>
+
+        <!-- 4 Kartu Pos Outbond -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-sky-50/60 border border-sky-200">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-sky-600 text-white mb-2">POS 1</span>
+            <h4 class="font-display font-extrabold text-navy-900">Labirin Komando (Blind Leader)</h4>
+            <p class="text-xs text-sky-900 font-semibold mt-1">Alat: Penutup mata (kain/slayer) dan tali rafia/cone jalur berliku.</p>
+            <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+              Seluruh anggota berbaris memegang pundak teman satu timnya dengan mata tertutup; 1 Leader bermata terbuka berdiri di luar garis memberi komando suara sampai garis finish.
+            </p>
+            <p class="text-xs font-bold text-rose-700 mt-2 bg-white/80 px-2.5 py-1.5 rounded-lg border border-sky-100">
+              Penilaian: Kecepatan &amp; kepatuhan (menginjak garis = penalti -5 poin).
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-sky-50/60 border border-sky-200">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-sky-600 text-white mb-2">POS 2</span>
+            <h4 class="font-display font-extrabold text-navy-900">Tali Komando (Moving Cup)</h4>
+            <p class="text-xs text-sky-900 font-semibold mt-1">Alat: 1 karet gelang diikat 6–8 utas tali rafia (panjang 1 meter) dan 3 gelas plastik.</p>
+            <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+              Tiap anggota memegang 1 ujung tali untuk melebarkan karet, menjepit gelas tanpa menyentuh tangan, lalu memindahkan dan menyusun menara 3 gelas di titik finish.
+            </p>
+            <p class="text-xs font-bold text-sky-800 mt-2 bg-white/80 px-2.5 py-1.5 rounded-lg border border-sky-100">
+              Penilaian: Keberhasilan menara &amp; koordinasi.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-sky-50/60 border border-sky-200">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-sky-600 text-white mb-2">POS 3</span>
+            <h4 class="font-display font-extrabold text-navy-900">Pipa Estafet (Saluran Strategi)</h4>
+            <p class="text-xs text-sky-900 font-semibold mt-1">Alat: Potongan pipa paralon belah dua/karton U (40 cm) sebanyak jumlah anggota, 1 bola pingpong/kelereng, 1 ember target.</p>
+            <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+              Tim mengalirkan bola sejauh 10–15 meter secara sambung-menyambung; anggota di belakang segera berlari ke depan menyambung jalur. Bola jatuh = ulang dari start.
+            </p>
+            <p class="text-xs font-bold text-sky-800 mt-2 bg-white/80 px-2.5 py-1.5 rounded-lg border border-sky-100">
+              Penilaian: Kecepatan &amp; strategi Leader.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-sky-50/60 border border-sky-200">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-sky-600 text-white mb-2">POS 4</span>
+            <h4 class="font-display font-extrabold text-navy-900">Jejak Langkah Pemimpin</h4>
+            <p class="text-xs text-sky-900 font-semibold mt-1">Alat: Kardus tebal/papan 30x30 cm (jumlah = anggota tim dikurangi 1).</p>
+            <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+              Seluruh tim menyeberangi 'sungai' 10 meter hanya dengan menginjak kardus; kaki menyentuh tanah = mundur 1 meter. Leader mengatur operan kardus dari belakang ke depan.
+            </p>
+            <p class="text-xs font-bold text-sky-800 mt-2 bg-white/80 px-2.5 py-1.5 rounded-lg border border-sky-100">
+              Penilaian: Seluruh anggota tiba di finish dengan kompak.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.3 Istirahat -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs">08.55 – 09.15 WIB</span>
+          <h3 class="font-display font-extrabold text-navy-900 text-base">4.3. Istirahat, Rehidrasi &amp; Pindah ke Area Teduh</h3>
+        </div>
+        <p class="text-sm text-slate-600">
+          Peserta minum, mencuci muka, dan bergeser ke kelas/selasar teduh. Panitia pos lapangan segera membereskan peralatan.
+        </p>
+      </div>
+
+      <!-- 4.4 Wide Game Area Teduh -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-violet-100 text-violet-900 font-bold text-xs">09.15 – 10.35 WIB</span>
+            <h3 class="font-display font-extrabold text-navy-900 text-base sm:text-lg">4.4. Wide Game Area Teduh: 'Misi Rahasia Organisasi'</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            <strong>Sistem Sirkuit:</strong> Rotasi 4 pos bersama di ruang kelas/selasar (18 menit/pos + 2 menit rotasi).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-violet-50/60 border border-violet-200">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-violet-600 text-white mb-2">WG POS 1</span>
+            <h4 class="font-display font-extrabold text-navy-900">Misi Negosiasi Dispen (Role-Play)</h4>
+            <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+              1 panitia/pembina berperan sebagai 'Guru/Waka Kesiswaan yang Kritis'. Tim menyiapkan argumen 5 menit, lalu 2 perwakilan menghadap meminta tanda tangan dispen ekskul.
+            </p>
+            <p class="text-xs font-bold text-violet-900 mt-2 bg-white/80 px-2.5 py-1.5 rounded-lg border border-violet-100">
+              Dinilai: Adab (salam, mengetuk pintu, bahasa sopan) dan logika solusi agar pelajaran tidak tertinggal.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-violet-50/60 border border-violet-200">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-violet-600 text-white mb-2">WG POS 2</span>
+            <h4 class="font-display font-extrabold text-navy-900">Estafet Pesan Strategis</h4>
+            <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+              Tim berbaris memanjang. Orang pertama membaca 1 paragraf instruksi acara yang rinci (tanggal, jam, tempat, jumlah barang, PJ) selama 30 detik, lalu membisikkan berantai hingga orang terakhir menuliskannya di kertas.
+            </p>
+            <p class="text-xs font-bold text-violet-900 mt-2 bg-white/80 px-2.5 py-1.5 rounded-lg border border-violet-100">
+              Dinilai: Akurasi data tertulis.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-violet-50/60 border border-violet-200">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-violet-600 text-white mb-2">WG POS 3</span>
+            <h4 class="font-display font-extrabold text-navy-900">Ruang Sidang Konflik</h4>
+            <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+              Panitia membacakan skenario konflik (misal: dua ekskul berebut jadwal pemakaian lapangan di hari yang sama). Tim berdiskusi 8 menit lalu memaparkan solusi <em>win-win</em> yang adil di depan penjaga pos.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-violet-50/60 border border-violet-200">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-violet-600 text-white mb-2">WG POS 4</span>
+            <h4 class="font-display font-extrabold text-navy-900">Menara Strategi (Menara Sedotan / Stick Bottle)</h4>
+            <p class="text-xs text-violet-900 font-semibold mt-1">Alat: Sedotan plastik/stik es krim + selotip.</p>
+            <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+              Membangun menara tertinggi &amp; terkokoh dalam 10 menit dengan syarat: <strong>5 menit pertama DILARANG BERSUARA</strong> (hanya isyarat tangan), <strong>5 menit kedua</strong> baru boleh berbicara.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.5 Refleksi & Awarding -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 font-bold text-xs">10.35 – 11.15 WIB</span>
+          <h3 class="font-display font-extrabold text-navy-900 text-base sm:text-lg">4.5. Refleksi ('Connect the Dots') &amp; SMAKDA LDK Awarding</h3>
+        </div>
+        <div class="p-4 rounded-2xl bg-navy-50 border border-navy-100 space-y-2">
+          <p class="text-sm font-bold text-navy-900">10.35 – 10.55 WIB (Refleksi Bermakna):</p>
+          <p class="text-xs sm:text-sm text-slate-600">Seluruh peserta duduk melingkar rapi per tim di ruangan indoor. Pembina memandu refleksi dengan 3 pertanyaan pemantik:</p>
+          <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-slate-800 font-medium">
+            <li><em>'Apa yang paling sulit tadi: menjadi pemimpin yang memberi arahan, atau menjadi anggota yang harus percaya dan mengikuti arahan?'</em></li>
+            <li><em>'Saat bola jatuh di Pipa Estafet atau pesan meleset di Estafet Pesan, apakah timmu saling menyalahkan atau langsung cari solusi?'</em></li>
+            <li><em>'Satu kebiasaan baik apa dari LDK ini yang akan kamu bawa ke ekskulmu minggu depan?'</em></li>
+          </ol>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+          <p class="text-sm font-bold text-amber-950">10.55 – 11.15 WIB (SMAKDA LDK Awarding):</p>
+          <p class="text-xs sm:text-sm text-amber-900 mt-1">
+            Pengumuman pemenang <strong>Best Team 1, Best Team 2, dan Best Team 3</strong> berdasarkan akumulasi total poin tertinggi Hari 1 + Hari 2, dilanjutkan penyerahan hadiah/apresiasi.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4.6 Operasi Semut, ISHOMA & Penutupan -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold text-xs">11.15 – 12.30 WIB</span>
+          <h3 class="font-display font-extrabold text-navy-900 text-base">4.6. Operasi Semut, ISHOMA &amp; Penutupan</h3>
+        </div>
+        <ul class="space-y-2 text-sm text-slate-700">
+          <li class="flex items-start gap-2"><span class="font-bold text-emerald-700 shrink-0">11.15 – 11.30 WIB:</span><span><strong>Operasi Semut</strong> membersihkan seluruh area ruangan, selasar, dan lapangan dari sampah.</span></li>
+          <li class="flex items-start gap-2"><span class="font-bold text-emerald-700 shrink-0">11.30 – 12.15 WIB:</span><span><strong>ISHOMA</strong> (Sholat Dzuhur berjamaah dan makan siang tertib).</span></li>
+          <li class="flex items-start gap-2"><span class="font-bold text-emerald-700 shrink-0">12.15 – 12.30 WIB:</span><span><strong>Apel Penutupan</strong> (pelepasan tanda peserta, sambutan Kepala Sekolah/Pembina, doa penutup) dan foto bersama secara rapi dan tertib.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: SISTEM POIN, AWARDING & PENGESAHAN                 -->
+    <!-- ========================================================= -->
+    <section id="panel-poin" class="tab-panel hidden animate-fade-in space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between flex-wrap gap-2">
+          <h2 class="font-display text-lg font-extrabold text-navy-900 flex items-center gap-2">
+            <i data-lucide="trophy" class="w-5 h-5 text-amber-500"></i>
+            <span>5. Sistem Poin &amp; Mekanisme Awarding</span>
+          </h2>
+          <span class="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-full">Objektif &amp; Transparan</span>
+        </div>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left border-collapse min-w-[740px] text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 uppercase text-[11px] tracking-wider border-b border-slate-200">
+                <th class="py-3 px-4 font-bold">Sumber Poin</th>
+                <th class="py-3 px-4 font-bold">Kriteria Penilaian</th>
+                <th class="py-3 px-4 font-bold w-48">Rentang Poin</th>
+                <th class="py-3 px-4 font-bold w-36">Penilai</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3 px-4 font-bold text-navy-900">Kedisiplinan &amp; Adab</td>
+                <td class="py-3 px-4 text-slate-600">Hadir lengkap tepat waktu (&lt; 07.00), tertib saat materi, rapi saat ISHOMA, aktif saat Operasi Semut.</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 font-bold text-xs">+10 s.d. +30 / hari</span></td>
+                <td class="py-3 px-4 font-medium text-slate-700">LO Tim</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3 px-4 font-bold text-navy-900">Yel-Yel Komando</td>
+                <td class="py-3 px-4 text-slate-600">Kekompakan suara, kreativitas lirik (positif &amp; tegas), tanpa joget.</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 font-bold text-xs">+50 s.d. +100</span></td>
+                <td class="py-3 px-4 font-medium text-slate-700">Seksi Acara</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3 px-4 font-bold text-navy-900">Keaktifan Materi Hari 1</td>
+                <td class="py-3 px-4 text-slate-600">Berani bertanya, menjawab, maju Role-Play Kepemimpinan, dan tampil di Mic Drop Challenge.</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 font-bold text-xs">+20 / aksi (maks. 100/sesi)</span></td>
+                <td class="py-3 px-4 font-medium text-slate-700">Pemateri / MC</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3 px-4 font-bold text-navy-900">SMAKDA Event Pitching</td>
+                <td class="py-3 px-4 text-slate-600">Kerapian draf proposal 1 halaman, logika anggaran, kejelasan presentasi (Stempel ACC = +50).</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 font-bold text-xs">+50 s.d. +150</span></td>
+                <td class="py-3 px-4 font-bold text-navy-900">Pak Alfan / Juri</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3 px-4 font-bold text-navy-900">Outbond Lapangan (4 Pos)</td>
+                <td class="py-3 px-4 text-slate-600">Kecepatan, kekompakan, dan kepatuhan aturan di setiap pos.</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 font-bold text-xs">+50 s.d. +100 / pos</span></td>
+                <td class="py-3 px-4 font-medium text-slate-700">Penjaga Pos</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3 px-4 font-bold text-navy-900">Wide Game Teduh (4 Pos)</td>
+                <td class="py-3 px-4 text-slate-600">Ketepatan solusi, kesopanan negosiasi, dan akurasi komunikasi di setiap pos.</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg bg-violet-50 text-violet-800 font-bold text-xs">+50 s.d. +100 / pos</span></td>
+                <td class="py-3 px-4 font-medium text-slate-700">Penjaga Pos</td>
+              </tr>
+              <tr class="hover:bg-rose-50/40">
+                <td class="py-3 px-4 font-bold text-rose-700">Penalti (Pengurangan)</td>
+                <td class="py-3 px-4 text-slate-600">Terlambat berkumpul (&gt; 5 menit), ribut saat materi, membuang sampah sembarangan, melanggar aturan pos/syariat.</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-bold text-xs">-10 s.d. -25 / pelanggaran</span></td>
+                <td class="py-3 px-4 font-medium text-slate-700">LO &amp; Panitia</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Cara Kerja Rekapitulasi & Salin Format WA -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <h3 class="font-display font-extrabold text-navy-900 text-base flex items-center gap-2">
+            <i data-lucide="send" class="w-4 h-4 text-teal-600"></i>
+            <span>Alur Input Anti-Ribet &amp; Penguncian Nilai</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <strong>Alur Input Anti-Ribet:</strong> Setiap selesai sesi/pos, penjaga pos atau LO menulis skor di Kartu Poin Tim dan mengirim laporan singkat ke grup WA Panitia (format: <code>Pos 1 - Tim Putra 2: 85</code>). PJ Klasemen langsung memasukkan angka ke file Excel Rekap Poin Otomatis.
+          </p>
+          <button type="button" onclick="copyWAFormat()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition cursor-pointer">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Format Laporan WA
+          </button>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-100">
+            <strong>Penguncian Nilai:</strong> Pukul <strong>10.35 WIB Hari 2</strong> (saat sesi refleksi berlangsung), PJ Klasemen mengunci nilai akhir dan menyerahkan daftar 3 besar kepada MC.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <h3 class="font-display font-extrabold text-navy-900 text-base flex items-center gap-2">
+            <i data-lucide="medal" class="w-4 h-4 text-amber-500"></i>
+            <span>Kategori Pemenang &amp; Aturan Seri</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <strong>Kategori Pemenang:</strong> Murni berdasarkan akumulasi total poin tertinggi dari Hari 1 + Hari 2, yaitu <strong>Best Team 1 (Juara 1)</strong>, <strong>Best Team 2 (Juara 2)</strong>, dan <strong>Best Team 3 (Juara 3)</strong>.
+          </p>
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900">
+            <strong>Aturan Nilai Seri (Tie-Breaker):</strong> Jika terdapat dua tim dengan total poin akhir yang persis sama, peringkat lebih tinggi ditentukan oleh <strong>total poin Kedisiplinan &amp; Adab tertinggi</strong> (otomatis dihitung oleh rumus Excel).
+          </div>
+        </div>
+      </div>
+
+      <!-- Blok Pengesahan Resmi -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 text-center mb-5">Lembar Pengesahan Resmi</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-center max-w-3xl mx-auto">
+          <div>
+            <p class="text-sm text-slate-600">Mengetahui,</p>
+            <p class="text-sm font-bold text-slate-800">Kepala SMKN 2 Purbalingga</p>
+            <div class="h-16"></div>
+            <p class="font-display font-extrabold text-navy-900 underline decoration-slate-300 underline-offset-4">Sigit Priyambodo, S.Pt., M.P.</p>
+            <p class="text-xs text-slate-500 mt-1">NIP. 19740424 200604 1 005</p>
+          </div>
+          <div>
+            <p class="text-sm text-slate-600">Purbalingga, Desember 2026</p>
+            <p class="text-sm font-bold text-slate-800">Ketua Panitia LDK</p>
+            <div class="h-16"></div>
+            <p class="font-display font-extrabold text-navy-900 underline decoration-slate-300 underline-offset-4">Mohamad Alfan Alfarisi, S.Pd.</p>
+            <p class="text-xs text-slate-500 mt-1">NIP. 19870316201402 1 003</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 6: TOOLKIT PANITIA & LAMPIRAN SIAP CETAK              -->
+    <!-- ========================================================= -->
+    <section id="panel-toolkit" class="tab-panel hidden animate-fade-in space-y-6">
+      <!-- Toolkit Timekeeper & Undian -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 no-print">
+        <!-- Timer Sirkuit Pos + Peluit Web Audio API -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display font-extrabold text-navy-900 text-base flex items-center gap-2">
+                <i data-lucide="timer" class="w-5 h-5 text-teal-600"></i>
+                <span>Timer Sirkuit &amp; Peluit Timekeeper</span>
+              </h3>
+              <button type="button" onclick="playWhistle('long')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold inline-flex items-center gap-1 cursor-pointer">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Tes Peluit
+              </button>
+            </div>
+
+            <!-- Display Timer -->
+            <div class="bg-navy-950 text-white rounded-2xl p-5 text-center my-3">
+              <p id="timerLabel" class="text-xs uppercase tracking-widest text-teal-300 font-bold">Mode: Main Pos Sirkuit (18 Menit)</p>
+              <div id="timerDisplay" class="font-display text-5xl sm:text-6xl font-black tracking-wider mt-1 text-amber-300">18:00</div>
+            </div>
+
+            <!-- Preset Waktu -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+              <button onclick="setTimerPreset(18, 'Main Pos Sirkuit (18 Menit)')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-navy-100 text-navy-900 text-xs font-bold cursor-pointer">18' Main Pos</button>
+              <button onclick="setTimerPreset(2, 'Catat Skor & Rotasi (2 Menit)')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-navy-100 text-navy-900 text-xs font-bold cursor-pointer">2' Rotasi</button>
+              <button onclick="setTimerPreset(15, 'Misi Yel-Yel (15 Menit)')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-navy-100 text-navy-900 text-xs font-bold cursor-pointer">15' Misi Tim</button>
+              <button onclick="setTimerPreset(2, 'Pitching / Public Speaking (2 Menit)')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-navy-100 text-navy-900 text-xs font-bold cursor-pointer">2' Pitching</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="btnStartTimer" onclick="toggleTimer()" class="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+              <i data-lucide="play" class="w-4 h-4"></i> <span id="btnStartTimerText">Mulai Timer</span>
+            </button>
+            <button onclick="resetTimer()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Papan Kode Layar Penuh & Generator Undian -->
+        <div class="space-y-4">
+          <!-- Papan Kode Layar Penuh -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="font-display font-extrabold text-navy-900 text-base flex items-center gap-2">
+              <i data-lucide="maximize-2" class="w-5 h-5 text-amber-500"></i>
+              <span>Papan Kode Layar Penuh (Timekeeper)</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-1">Tampilkan teks raksasa di layar HP/tablet untuk memberi kode sopan ke pemateri atau peserta.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+              <button onclick="openSignboard('SISA 5 MENIT', 'bg-amber-400 text-navy-950')" class="py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-sm shadow-sm cursor-pointer">
+                Tampilkan: SISA 5 MENIT
+              </button>
+              <button onclick="openSignboard('WAKTU HABIS', 'bg-rose-600 text-white')" class="py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-sm cursor-pointer">
+                Tampilkan: WAKTU HABIS
+              </button>
+            </div>
+          </div>
+
+          <!-- Generator Undian Acak -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="font-display font-extrabold text-navy-900 text-base flex items-center gap-2">
+              <i data-lucide="dices" class="w-5 h-5 text-indigo-600"></i>
+              <span>Generator Undian Acak Hari 1</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-1">Klik untuk mengundi secara acak saat sesi Kepemimpinan atau Public Speaking.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+              <button onclick="drawRandomCase()" class="py-2.5 px-4 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-xs sm:text-sm cursor-pointer">
+                🎲 Undi Amplop Kasus (A–C)
+              </button>
+              <button onclick="drawRandomChallenge()" class="py-2.5 px-4 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-bold text-xs sm:text-sm cursor-pointer">
+                🎤 Undi Kartu Public Speaking (1–4)
+              </button>
+            </div>
+            <div id="randomDrawResult" class="hidden mt-3 p-3.5 rounded-xl bg-navy-50 border border-navy-200 text-xs sm:text-sm text-navy-900 font-medium"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAMPIRAN 1: FORMAT KARTU POIN TIM (SIAP CETAK) -->
+      <div id="printable-lampiran-1" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-extrabold text-teal-700 uppercase">Lampiran 1 • Siap Cetak</span>
+            <h3 class="font-display font-extrabold text-navy-900 text-base sm:text-lg">Format Kartu Poin Tim (Perbanyak Sesuai Jumlah Tim)</h3>
+          </div>
+          <button onclick="printSection('print-lampiran-1')" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="printer" class="w-4 h-4"></i> Cetak Lampiran 1
+          </button>
+        </div>
+
+        <div class="border-2 border-navy-900 rounded-xl p-4 text-xs">
+          <div class="text-center border-b-2 border-navy-900 pb-2 mb-3">
+            <p class="font-display font-extrabold text-sm text-navy-900">KARTU POIN TIM — LDK OSIS SMKN 2 PURBALINGGA 2026</p>
+            <p class="mt-1 text-slate-700">Nama Tim: ________________________ &nbsp;&nbsp; Ketua Tim: ___________________ &nbsp;&nbsp; LO: ___________________</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse border border-slate-400 text-xs">
+              <thead>
+                <tr class="bg-slate-100">
+                  <th class="border border-slate-400 p-2 text-left">HARI 1 (15 DES)</th>
+                  <th class="border border-slate-400 p-2 w-16 text-center">POIN</th>
+                  <th class="border border-slate-400 p-2 w-16 text-center">PARAF</th>
+                  <th class="border border-slate-400 p-2 text-left">HARI 2 (16 DES)</th>
+                  <th class="border border-slate-400 p-2 w-16 text-center">POIN</th>
+                  <th class="border border-slate-400 p-2 w-16 text-center">PARAF</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="border border-slate-400 p-1.5">Kedisiplinan &amp; Adab H1</td><td class="border border-slate-400"></td><td class="border border-slate-400"></td><td class="border border-slate-400 p-1.5">Kedisiplinan &amp; Adab H2</td><td class="border border-slate-400"></td><td class="border border-slate-400"></td></tr>
+                <tr><td class="border border-slate-400 p-1.5">Yel-Yel Komando</td><td class="border border-slate-400"></td><td class="border border-slate-400"></td><td class="border border-slate-400 p-1.5">Outbond Pos 1 (Labirin)</td><td class="border border-slate-400"></td><td class="border border-slate-400"></td></tr>
+                <tr><td class="border border-slate-400 p-1.5">Keaktifan Kepemimpinan</td><td class="border border-slate-400"></td><td class="border border-slate-400"></td><td class="border border-slate-400 p-1.5">Outbond Pos 2 (Tali Cup)</td><td class="border border-slate-400"></td><td class="border border-slate-400"></td></tr>
+                <tr><td class="border border-slate-400 p-1.5">Keaktifan Public Speaking</td><td class="border border-slate-400"></td><td class="border border-slate-400"></td><td class="border border-slate-400 p-1.5">Outbond Pos 3 (Pipa Est.)</td><td class="border border-slate-400"></td><td class="border border-slate-400"></td></tr>
+                <tr><td class="border border-slate-400 p-1.5">SMAKDA Event Pitching</td><td class="border border-slate-400"></td><td class="border border-slate-400"></td><td class="border border-slate-400 p-1.5">Outbond Pos 4 (Jejak)</td><td class="border border-slate-400"></td><td class="border border-slate-400"></td></tr>
+                <tr><td class="border border-slate-400 p-1.5">Penalti Hari 1 (-)</td><td class="border border-slate-400"></td><td class="border border-slate-400"></td><td class="border border-slate-400 p-1.5">Wide Game Pos 1–4*</td><td class="border border-slate-400"></td><td class="border border-slate-400"></td></tr>
+                <tr class="font-bold bg-slate-50"><td class="border border-slate-400 p-1.5">SUBTOTAL HARI 1</td><td class="border border-slate-400"></td><td class="border border-slate-400"></td><td class="border border-slate-400 p-1.5">Penalti H2 (-) / SUBTOTAL</td><td class="border border-slate-400"></td><td class="border border-slate-400"></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-2.5 text-[11px] font-semibold text-slate-700">
+            *Rincian Wide Game: Pos 1 (Dispen): [____] &nbsp; Pos 2 (Pesan): [____] &nbsp; Pos 3 (Konflik): [____] &nbsp; Pos 4 (Menara): [____] &nbsp; | &nbsp; <strong>TOTAL AKHIR: [_______]</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- LAMPIRAN 2: LEMBAR PENILAIAN PENJAGA POS (SIAP CETAK) -->
+      <div id="printable-lampiran-2" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-extrabold text-teal-700 uppercase">Lampiran 2 • Siap Cetak</span>
+            <h3 class="font-display font-extrabold text-navy-900 text-base sm:text-lg">Lembar Penilaian Penjaga Pos (Outbond &amp; Wide Game)</h3>
+          </div>
+          <button onclick="printSection('print-lampiran-2')" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="printer" class="w-4 h-4"></i> Cetak Lampiran 2
+          </button>
+        </div>
+
+        <div class="text-xs space-y-3">
+          <div class="border-b border-slate-300 pb-2">
+            <p class="font-display font-extrabold text-sm text-navy-900">LEMBAR PENILAIAN PENJAGA POS — LDK OSIS SMKN 2 PURBALINGGA 2026</p>
+            <p class="mt-1">Sesi: [ &nbsp; ] Outbond Lapangan &nbsp;&nbsp; [ &nbsp; ] Wide Game Teduh &nbsp;&nbsp;|&nbsp;&nbsp; Pos Ke: ____ &nbsp;&nbsp; Nama Pos: ________________________</p>
+            <p class="mt-1">Nama Penjaga Pos 1: ___________________________ &nbsp;&nbsp;&nbsp; Nama Penjaga Pos 2: ___________________________</p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse border border-slate-400 text-xs">
+              <thead>
+                <tr class="bg-slate-100 text-center">
+                  <th class="border border-slate-400 p-2 w-10">No</th>
+                  <th class="border border-slate-400 p-2 text-left">Nama Tim</th>
+                  <th class="border border-slate-400 p-2">Kecepatan / Hasil<br>(0–40)</th>
+                  <th class="border border-slate-400 p-2">Kekompakan &amp; Strategi<br>(0–35)</th>
+                  <th class="border border-slate-400 p-2">Kepatuhan &amp; Adab<br>(0–25)</th>
+                  <th class="border border-slate-400 p-2">Total Poin<br>(50–100)</th>
+                  <th class="border border-slate-400 p-2">Catatan / Penalti</th>
+                </tr>
+              </thead>
+              <tbody id="lampiran2Rows"></tbody>
+            </table>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-300">
+            <p class="font-bold text-navy-900 mb-1">PANDUAN CEPAT PENJAGA POS:</p>
+            <ol class="list-decimal pl-5 space-y-0.5 text-slate-700">
+              <li>Pastikan setiap tim menunjuk <strong>1 Leader BARU</strong> yang belum pernah menjadi Leader di pos sebelumnya.</li>
+              <li>Ingatkan batas waktu (<strong>18 menit main, 2 menit catat skor &amp; rotasi</strong>) mengikuti peluit Timekeeper.</li>
+              <li>Setelah tim selesai, tulis Total Poin di lembar ini DAN di Kartu Poin Tim, lalu kirim ke grup WA Panitia dengan format: <code>[Nama Pos] - [Nama Tim]: [Skor]</code>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="no-print border-t border-slate-200 bg-white py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>© 2026 Seksi Acara LDK OSIS SMKN 2 Purbalingga (SMAKDA)</span>
+      <span>Panduan Teknis (SOP) Interaktif • 15–16 Desember 2026</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL KARTU KASUS / TANTANGAN ==================== -->
+  <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[85vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <h3 id="infoModalTitle" class="font-display font-extrabold text-navy-900 text-lg">Judul</h3>
+        <button onclick="closeInfoModal()" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="infoModalBody" class="space-y-3 text-sm text-slate-700"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PAPAN KODE LAYAR PENUH (TIMEKEEPER) ==================== -->
+  <div id="signboardOverlay" onclick="closeSignboard()" class="fixed inset-0 z-50 hidden flex-col items-center justify-center p-6 text-center cursor-pointer select-none">
+    <p class="text-sm sm:text-base font-bold uppercase tracking-widest opacity-80 mb-4">Kode Timekeeper • LDK SMAKDA 2026</p>
+    <div id="signboardText" class="font-display text-6xl sm:text-8xl md:text-9xl font-black tracking-tight leading-none">
+      SISA 5 MENIT
+    </div>
+    <p class="mt-8 text-xs sm:text-sm font-semibold opacity-75 px-4 py-2 rounded-full bg-black/10">Ketuk layar di mana saja untuk menutup</p>
+  </div>
+
+  <!-- ==================== TOAST NOTIFIKASI ==================== -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== SCRIPT APLIKASI ==================== -->
+  <script>
+    // =========================================================================
+    // DATA MATERI LENGKAP (100% SESUAI DOKUMEN REVISI)
+    // =========================================================================
+    const CHECKLIST_ITEMS = [
+      {
+        id: 'chk-tim',
+        title: 'Pembagian Tim & Pendamping (LO)',
+        desc: 'Daftar peserta diacak lintas ekstrakurikuler, lalu dikelompokkan menjadi Tim Putra (misal: Tim Putra 1–4) dan Tim Putri (misal: Tim Putri 1–4), masing-masing berisi 6–8 murid. Seluruh tim berkegiatan di area bersama tanpa sekat zona, tetapi keanggotaan tim tetap dipisah gender untuk menghindari kontak fisik lawan jenis. Setiap tim didampingi 1 panitia OSIS sesuai gender (LO Putra untuk Tim Putra, LO Putri untuk Tim Putri).'
+      },
+      {
+        id: 'chk-mc',
+        title: 'Pembagian Peran: MC Utama (2 Orang)',
+        desc: 'Menjaga suasana tetap hidup, memandu transisi antar-sesi, dan membacakan aturan main.'
+      },
+      {
+        id: 'chk-tk',
+        title: 'Pembagian Peran: Timekeeper (1 Orang)',
+        desc: "Memegang stopwatch, peluit, serta papan kertas bertuliskan 'Sisa 5 Menit' dan 'Waktu Habis' untuk memberi kode sopan kepada pemateri/peserta."
+      },
+      {
+        id: 'chk-pj',
+        title: 'Pembagian Peran: PJ Klasemen & Poin (1 Orang)',
+        desc: 'Menginput laporan nilai dari LO dan penjaga pos ke file Excel Rekap Poin Otomatis dan menampilkannya saat update klasemen.'
+      },
+      {
+        id: 'chk-cetak',
+        title: 'Cetak Kartu Poin Tim & Form Pos',
+        desc: 'Cetak Kartu Poin Tim (tersedia di Lampiran 1) sesuai jumlah tim dan serahkan kepada Ketua Tim pada Hari 1. Cetak pula Lembar Penilaian Penjaga Pos (Lampiran 2).'
+      },
+      {
+        id: 'chk-lab',
+        title: 'Persiapan Komputer Lab A',
+        desc: 'Salin file template kosong (Program Kerja, Proposal, LPJ, dan Surat Dispen) ke seluruh komputer Lab A pada H-1 agar saat sesi administrasi Hari 1 peserta langsung praktik tanpa membuang waktu.'
+      }
+    ];
+
+    const CASES_H1 = [
+      { code: 'Kasus A', text: 'H-1 acara besar ekskul, ketua panitia sakit dan dana kurang Rp300.000. Apa langkah konkret tim?' },
+      { code: 'Kasus B', text: 'Dua pengurus berselisih paham hingga menolak kerja sama saat rapat. Bagaimana ketua menengahi?' },
+      { code: 'Kasus C', text: 'Acara outdoor sudah dimulai, tiba-tiba hujan deras dan tamu undangan mulai gelisah. Apa keputusan cepatnya?' }
+    ];
+
+    const CHALLENGES_H1 = [
+      { code: 'Kartu 1', text: 'Membuka acara LDK sebagai MC formal yang berwibawa.' },
+      { code: 'Kartu 2', text: 'Menenangkan suasana audiens yang sedang ramai/berisik dengan cara sopan namun tegas.' },
+      { code: 'Kartu 3', text: 'Orasi 1 menit mengajak murid kelas X bergabung ke ekstrakurikulernya.' },
+      { code: 'Kartu 4', text: 'Menjadi MC darurat saat sound system tiba-tiba mati/gangguan (latihan improvisasi).' }
+    ];
+
+    const RUNDOWN_H1 = [
+      {
+        time: '07.00 – 07.25', dur: "25'", title: 'Apel Pembukaan (ringkas & tepat waktu)', pj: 'Kepala Sekolah & OSIS', place: 'Lap. Outdoor',
+        steps: [
+          '<strong>06.50 WIB:</strong> Pemimpin apel membariskan peserta dengan rapi di lapangan outdoor. Sound system dan mikrofon sudah harus selesai dites pukul 06.45 WIB.',
+          '<strong>07.00 WIB:</strong> Pembukaan resmi oleh Kepala Sekolah, dilanjutkan penyematan tanda peserta (1 perwakilan putra oleh pembina putra, 1 perwakilan putri oleh pembina putri).',
+          '<strong>07.20 WIB:</strong> Doa bersama dan pembubaran barisan secara tertib menuju ruangan indoor.'
+        ]
+      },
+      {
+        time: '07.25 – 07.55', dur: "30'", title: 'Ice Breaking & Pembentukan Tim (Yel-yel komando tanpa joget)', pj: 'Seksi Acara & OSIS', place: 'Indoor',
+        steps: [
+          '<strong>07.25 – 07.30 WIB:</strong> MC membacakan daftar anggota Tim Putra dan Tim Putri (lintas ekstrakurikuler). Peserta langsung duduk melingkar sesuai timnya di dalam ruangan.',
+          '<strong>07.30 – 07.45 WIB (Misi 15 Menit):</strong> Setiap tim wajib: (a) menunjuk 1 Ketua Tim Hari 1, (b) memilih nama tim bertema tokoh pemimpin/pahlawan Islam atau nasional, (c) menyusun Yel-Yel Komando berdurasi maksimal 30 detik (fokus suara tegas, tepuk ritmis, kekompakan; dilarang bergoyang/joget).',
+          '<strong>07.45 – 07.55 WIB:</strong> Parade yel-yel bergantian (30–45 detik/tim). Seksi acara langsung menilai dan melaporkan skor ke PJ Klasemen.'
+        ]
+      },
+      {
+        time: '07.55 – 09.00', dur: "65'", title: "Kepemimpinan: 'Pemimpin di Tengah Krisis' (Materi + Role-Play)", pj: 'Pak Lathief', place: 'Indoor',
+        steps: [
+          '<strong>07.55 – 08.20 WIB (Materi Inti — Pak Lathief):</strong> Dasar kepemimpinan, tanggung jawab, etika berorganisasi, dan pengambilan keputusan cepat.',
+          '<strong>08.20 – 08.35 WIB (Diskusi Studi Kasus):</strong> Panitia membagikan 1 amplop kasus nyata per tim (Kasus A: Ketua panitia sakit & dana kurang Rp300.000; Kasus B: Dua pengurus berselisih saat rapat; Kasus C: Acara outdoor hujan deras & tamu gelisah).',
+          '<strong>08.35 – 09.00 WIB (Paparan & Bedah Kasus):</strong> 3–4 tim tercepat mengacungkan tangan maju memaparkan solusinya (3 menit/tim). Pak Lathief memberikan tanggapan dan poin keaktifan.'
+        ]
+      },
+      {
+        time: '09.00 – 09.15', dur: "15'", title: 'ISTIRAHAT & Snack Time (distribusi per tim)', pj: 'Panitia Konsumsi', place: 'Indoor',
+        steps: [
+          '<strong>Eksekusi Cepat:</strong> Panitia konsumsi membagikan snack dan air minum langsung per tim (diambil Ketua Tim) agar peserta tidak keluar jauh ke kantin yang berisiko membuat jadwal molor.'
+        ]
+      },
+      {
+        time: '09.15 – 10.15', dur: "60'", title: "Public Speaking: 'Mic Drop Challenge!' (Teknik MC + Praktik)", pj: 'Pak Fajar', place: 'Indoor',
+        steps: [
+          '<strong>09.15 – 09.40 WIB (Materi Inti — Pak Fajar):</strong> Teknik vokal, artikulasi, gestur sopan, kontak mata, dan struktur dasar MC acara sekolah.',
+          '<strong>09.40 – 10.15 WIB (Tantangan Praktik):</strong> Setiap tim mengirim 1 perwakilan (berbeda dari sesi sebelumnya) untuk mengambil undian Kartu Tantangan (Kartu 1–4) dan praktik 2 menit di depan peserta.'
+        ]
+      },
+      {
+        time: '10.15 – 11.30', dur: "75'", title: "Administrasi Kilat & 'SMAKDA Event Pitching' (Proposal 1 Hal.)", pj: 'Pak Alfan', place: 'Lab A',
+        steps: [
+          '<strong>10.15 – 10.35 WIB (Bedah Template — Pak Alfan):</strong> Pemaparan komponen wajib pada Program Kerja, Proposal, LPJ, dan Surat Dispen menggunakan template yang sudah dibuka di komputer Lab A.',
+          '<strong>10.35 – 11.10 WIB (Tantangan One-Page Proposal):</strong> Setiap tim menyusun draf proposal 1 halaman untuk 1 acara kolaborasi lintas ekskul di SMAKDA (wajib memuat: Nama Acara, Tujuan, Waktu, Sasaran, dan Rincian Anggaran Singkat).',
+          "<strong>11.10 – 11.30 WIB (Speed Pitching):</strong> 4–5 tim terpilih/tercepat mempresentasikan idenya selama 2 menit di hadapan Juri (Pak Alfan & Pembina) untuk memperebutkan stempel 'ACC' (bonus +50 poin). Tim lainnya tetap mengumpulkan file untuk dinilai."
+        ]
+      },
+      {
+        time: '11.30 – 12.15', dur: "45'", title: 'ISHOMA (Sholat Dzuhur berjamaah & makan siang)', pj: 'Panitia & LO', place: 'Masjid & Area Makan',
+        steps: [
+          '<strong>11.30 – 12.15 WIB:</strong> Sholat Dzuhur berjamaah di masjid dan makan siang bersama. LO wajib mengingatkan timnya pukul 12.10 WIB untuk kembali ke ruangan.'
+        ]
+      },
+      {
+        time: '12.15 – 12.30', dur: "15'", title: 'Update Klasemen Poin, Briefing Hari 2 & Doa Penutup', pj: 'OSIS & Pembina', place: 'Indoor',
+        steps: [
+          '<strong>12.15 – 12.30 WIB:</strong> PJ Klasemen menayangkan klasemen poin sementara Hari 1, seksi acara memberi briefing Hari 2 (wajib Seragam Olahraga sejak pagi, membawa tumbler, alat sholat, dan sepatu olahraga), ditutup doa bersama dan pulang tepat pukul 12.30 WIB.'
+        ]
+      }
+    ];
+
+    const RUNDOWN_H2 = [
+      { time: '07.00 – 07.20', dur: "20'", title: 'Apel Pagi & Peregangan Statis (tanpa musik/joget)', pj: 'OSIS', place: 'Lap. Outdoor' },
+      { time: '07.20 – 08.55', dur: "95'", title: 'Outbond Leadership Lapangan — Sirkuit 4 Pos (selesai < 09.00)', pj: 'Panitia Pos 1–4', place: 'Lap. Outdoor' },
+      { time: '08.55 – 09.15', dur: "20'", title: 'ISTIRAHAT, Rehidrasi & Pindah ke Area Teduh', pj: 'Panitia & LO', place: 'Area Teduh' },
+      { time: '09.15 – 10.35', dur: "80'", title: "Wide Game Area Teduh: 'Misi Rahasia Organisasi' (Sirkuit 4 Pos)", pj: 'Ketua OSIS & Panitia', place: 'Kelas & Selasar' },
+      { time: '10.35 – 11.15', dur: "40'", title: "Refleksi ('Connect the Dots') & SMAKDA LDK Awarding (Juara 1–3)", pj: 'Pembina & OSIS', place: 'Indoor' },
+      { time: '11.15 – 11.30', dur: "15'", title: 'Operasi Semut (Bersih-bersih) & Persiapan Sholat', pj: 'Seluruh Peserta', place: 'Lingkungan Sekolah' },
+      { time: '11.30 – 12.15', dur: "45'", title: 'ISHOMA (Sholat Dzuhur berjamaah & makan siang)', pj: 'Panitia & LO', place: 'Masjid & Area Makan' },
+      { time: '12.15 – 12.30', dur: "15'", title: 'Apel Penutupan & Foto Bersama', pj: 'Kepala Sekolah & OSIS', place: 'Lap. Outdoor / Indoor' }
+    ];
+
+    // =========================================================================
+    // NAVIGASI TAB
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+      const target = document.getElementById(`panel-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+      });
+
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        activeBtn.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // CHECKLIST H-1 (LOCALSTORAGE)
+    // =========================================================================
+    const STORAGE_KEY = 'ldk_smakda_2026_checklist_v1';
+    let checklistState = {};
+
+    function loadChecklist() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        checklistState = saved ? JSON.parse(saved) : {};
+      } catch (e) {
+        checklistState = {};
+      }
+      renderChecklist();
+    }
+
+    function toggleCheckItem(id) {
+      checklistState[id] = !checklistState[id];
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checklistState)); } catch (e) {}
+      renderChecklist();
+    }
+
+    function resetChecklist() {
+      checklistState = {};
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderChecklist();
+      showToast('Checklist H-1 berhasil direset.');
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      let doneCount = 0;
+
+      container.innerHTML = CHECKLIST_ITEMS.map((item) => {
+        const checked = !!checklistState[item.id];
+        if (checked) doneCount++;
+        return `
+          <label class="flex items-start gap-3.5 p-4 rounded-2xl border transition cursor-pointer ${checked ? 'bg-emerald-50/70 border-emerald-200' : 'bg-white border-slate-200 hover:border-navy-700/40'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')"
+              class="mt-1 w-5 h-5 rounded accent-teal-600 cursor-pointer shrink-0" />
+            <div class="flex-1">
+              <p class="font-display font-bold text-sm sm:text-base ${checked ? 'line-through text-emerald-800' : 'text-navy-900'}">${item.title}</p>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${item.desc}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      const total = CHECKLIST_ITEMS.length;
+      const pct = Math.round((doneCount / total) * 100);
+      document.getElementById('checklistProgressBar').style.width = `${pct}%`;
+      document.getElementById('checklistProgressText').textContent = `${pct}% (${doneCount}/${total} Selesai)`;
+      document.getElementById('headerChecklistBadge').textContent = `H-1: ${doneCount}/${total}`;
+    }
+
+    // =========================================================================
+    // RENDER RUNDOWN & SOP HARI 1 & HARI 2
+    // =========================================================================
+    let allH1Expanded = true;
+
+    function renderRundowns() {
+      // Tabel H1
+      document.getElementById('rundownH1Table').innerHTML = RUNDOWN_H1.map((r) => `
+        <tr class="hover:bg-slate-50/80">
+          <td class="py-3 px-4 font-bold text-navy-900 whitespace-nowrap">${r.time}</td>
+          <td class="py-3 px-3 text-center"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold text-xs">${r.dur}</span></td>
+          <td class="py-3 px-3 font-semibold text-slate-800">${r.title}</td>
+          <td class="py-3 px-3 font-medium text-teal-800">${r.pj}</td>
+          <td class="py-3 px-4 text-slate-600">${r.place}</td>
+        </tr>
+      `).join('');
+
+      // SOP Accordion H1
+      document.getElementById('sopH1Container').innerHTML = RUNDOWN_H1.map((r, idx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button type="button" onclick="toggleAccordion('h1-acc-${idx}')" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-slate-50 transition cursor-pointer">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-navy-100 text-navy-900 font-bold text-xs">${r.time}</span>
+              <span class="font-display font-extrabold text-navy-900 text-sm sm:text-base">${r.title}</span>
+              <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md">${r.pj}</span>
+            </div>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0"></i>
+          </button>
+          <div id="h1-acc-${idx}" class="h1-acc-body px-5 pb-4 pt-1 border-t border-slate-100 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            ${r.steps.map((s) => `<p class="flex items-start gap-2"><span class="text-teal-600 font-bold">•</span><span>${s}</span></p>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      // Tabel H2
+      document.getElementById('rundownH2Table').innerHTML = RUNDOWN_H2.map((r) => `
+        <tr class="hover:bg-slate-50/80">
+          <td class="py-3 px-4 font-bold text-navy-900 whitespace-nowrap">${r.time}</td>
+          <td class="py-3 px-3 text-center"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold text-xs">${r.dur}</span></td>
+          <td class="py-3 px-3 font-semibold text-slate-800">${r.title}</td>
+          <td class="py-3 px-3 font-medium text-teal-800">${r.pj}</td>
+          <td class="py-3 px-4 text-slate-600">${r.place}</td>
+        </tr>
+      `).join('');
+
+      // Lampiran 2 Rows (Tim Putra 1-4 & Tim Putri 1-4)
+      const timNames = ['Tim Putra 1', 'Tim Putra 2', 'Tim Putra 3', 'Tim Putra 4', 'Tim Putri 1', 'Tim Putri 2', 'Tim Putri 3', 'Tim Putri 4'];
+      document.getElementById('lampiran2Rows').innerHTML = timNames.map((name, i) => `
+        <tr>
+          <td class="border border-slate-400 p-2 text-center">${i + 1}</td>
+          <td class="border border-slate-400 p-2 font-semibold">${name}</td>
+          <td class="border border-slate-400 p-2"></td>
+          <td class="border border-slate-400 p-2"></td>
+          <td class="border border-slate-400 p-2"></td>
+          <td class="border border-slate-400 p-2"></td>
+          <td class="border border-slate-400 p-2"></td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleAccordion(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function toggleAllAccordions() {
+      allH1Expanded = !allH1Expanded;
+      document.querySelectorAll('.h1-acc-body').forEach((el) => {
+        el.classList.toggle('hidden', !allH1Expanded);
+      });
+    }
+
+    // =========================================================================
+    // MODAL KARTU KASUS & PUBLIC SPEAKING + GENERATOR UNDIAN
+    // =========================================================================
+    function openCaseModal() {
+      document.getElementById('infoModalTitle').textContent = 'Amplop Studi Kasus Kepemimpinan (Pak Lathief)';
+      document.getElementById('infoModalBody').innerHTML = CASES_H1.map((c) => `
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-400 text-navy-950">${c.code}</span>
+          <p class="mt-2 font-medium text-slate-800">${c.text}</p>
+        </div>
+      `).join('');
+      showInfoModal();
+    }
+
+    function openChallengeModal() {
+      document.getElementById('infoModalTitle').textContent = 'Kartu Tantangan Public Speaking (Pak Fajar)';
+      document.getElementById('infoModalBody').innerHTML = CHALLENGES_H1.map((c) => `
+        <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-teal-600 text-white">${c.code}</span>
+          <p class="mt-2 font-medium text-slate-800">${c.text}</p>
+        </div>
+      `).join('');
+      showInfoModal();
+    }
+
+    function showInfoModal() {
+      const m = document.getElementById('infoModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeInfoModal() {
+      const m = document.getElementById('infoModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function drawRandomCase() {
+      const pick = CASES_H1[Math.floor(Math.random() * CASES_H1.length)];
+      const box = document.getElementById('randomDrawResult');
+      box.classList.remove('hidden');
+      box.innerHTML = `<span class="font-extrabold text-indigo-700">Hasil Undian — ${pick.code}:</span> ${pick.text}`;
+    }
+
+    function drawRandomChallenge() {
+      const pick = CHALLENGES_H1[Math.floor(Math.random() * CHALLENGES_H1.length)];
+      const box = document.getElementById('randomDrawResult');
+      box.classList.remove('hidden');
+      box.innerHTML = `<span class="font-extrabold text-teal-700">Hasil Undian — ${pick.code}:</span> ${pick.text}`;
+    }
+
+    // =========================================================================
+    // TIMER SIRKUIT & PELUIT WEB AUDIO API
+    // =========================================================================
+    let timerSeconds = 18 * 60;
+    let timerInitial = 18 * 60;
+    let timerInterval = null;
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function setTimerPreset(minutes, label) {
+      stopTimer();
+      timerInitial = minutes * 60;
+      timerSeconds = timerInitial;
+      document.getElementById('timerLabel').textContent = `Mode: ${label}`;
+      updateTimerDisplay();
+    }
+
+    function toggleTimer() {
+      if (timerInterval) {
+        stopTimer();
+      } else {
+        playWhistle('long');
+        document.getElementById('btnStartTimerText').textContent = 'Jeda Timer';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            stopTimer();
+            playWhistle('double');
+            showToast('Waktu Habis! Bunyikan peluit rotasi.');
+          }
+        }, 1000);
+      }
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      document.getElementById('btnStartTimerText').textContent = 'Mulai Timer';
+    }
+
+    function resetTimer() {
+      stopTimer();
+      timerSeconds = timerInitial;
+      updateTimerDisplay();
+    }
+
+    function playWhistle(type = 'long') {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const beep = (startOffset, duration) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(2600, ctx.currentTime + startOffset);
+          osc.frequency.linearRampToValueAtTime(2850, ctx.currentTime + startOffset + duration);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + startOffset);
+          gain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + startOffset + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + startOffset);
+          osc.stop(ctx.currentTime + startOffset + duration + 0.02);
+        };
+        if (type === 'double') {
+          beep(0, 0.25);
+          beep(0.35, 0.25);
+        } else {
+          beep(0, 0.65);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // PAPAN KODE LAYAR PENUH, SALIN WA & CETAK LAMPIRAN
+    // =========================================================================
+    function openSignboard(text, colorClasses) {
+      const overlay = document.getElementById('signboardOverlay');
+      overlay.className = `fixed inset-0 z-50 flex flex-col items-center justify-center p-6 text-center cursor-pointer select-none ${colorClasses}`;
+      document.getElementById('signboardText').textContent = text;
+    }
+
+    function closeSignboard() {
+      document.getElementById('signboardOverlay').classList.add('hidden');
+      document.getElementById('signboardOverlay').classList.remove('flex');
+    }
+
+    function copyWAFormat() {
+      const text = 'Pos 1 - Tim Putra 2: 85';
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Format laporan WA disalin: "Pos 1 - Tim Putra 2: 85"');
+      } catch (e) {
+        showToast('Format: Pos 1 - Tim Putra 2: 85');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function printSection(bodyClass) {
+      document.body.classList.remove('print-lampiran-1', 'print-lampiran-2');
+      document.body.classList.add(bodyClass);
+      window.print();
+      setTimeout(() => document.body.classList.remove(bodyClass), 500);
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      div.className = 'pointer-events-auto px-4 py-2.5 rounded-xl bg-navy-950 text-white text-xs sm:text-sm font-semibold shadow-lg';
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+        setTimeout(() => div.remove(), 300);
+      }, 2600);
+    }
+
+    // =========================================================================
+    // INISIALISASI
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderRundowns();
+      loadChecklist();
+      updateTimerDisplay();
+      switchTab('beranda');
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
